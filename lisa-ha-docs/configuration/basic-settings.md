@@ -23,7 +23,12 @@ The URL is validated during setup. It must use HTTP or HTTPS, must not include e
 **YAML key:** `include_external_events`
 **Default:** `false`
 
-When disabled, the integration requests `atClubVenue=true`. Enable it to include external and away events as well.
+Enable it to show events outside the club venue (sports hall, away) in the sidebar panel. They do not open windows, fire events or count in the sensors.
+
+**YAML key:** `schedule_external_events`
+**Default:** `false`
+
+Enable this to use events outside the club venue for automations and sensors too. They are then also shown in the panel.
 
 ## Club Events
 

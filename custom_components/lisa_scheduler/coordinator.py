@@ -57,6 +57,7 @@ class LISASchedulerCoordinator(DataUpdateCoordinator):
         include_external_events: bool = False,
         include_club_events: bool = True,
         session: aiohttp.ClientSession | None = None,
+        schedule_external_events: bool = False,
     ):
         super().__init__(
             hass,
@@ -71,6 +72,7 @@ class LISASchedulerCoordinator(DataUpdateCoordinator):
         self.dry_run = dry_run
         self.include_external_events = include_external_events
         self.include_club_events = include_club_events
+        self.schedule_external_events = schedule_external_events
         self.timezone_name = timezone
         try:
             self.schedule_timezone = ZoneInfo(timezone)
@@ -94,7 +96,9 @@ class LISASchedulerCoordinator(DataUpdateCoordinator):
             api_url=api_url,
             session=session or async_get_clientsession(hass),
             timezone=self.timezone_name,
-            include_external_events=include_external_events,
+            # Scheduling external events needs them fetched, shown or not.
+            include_external_events=include_external_events
+            or schedule_external_events,
         )
         self.api_url = self.api_client.api_url
 
@@ -197,6 +201,7 @@ class LISASchedulerCoordinator(DataUpdateCoordinator):
                 "timezone": self.timezone_name,
                 "api_url": self.api_url,
                 "include_external_events": self.include_external_events,
+                "schedule_external_events": self.schedule_external_events,
                 "summary": summary,
                 "manual_override": self.manual_override is not None,
             }
@@ -209,10 +214,17 @@ class LISASchedulerCoordinator(DataUpdateCoordinator):
             raise UpdateFailed(f"Error communicating with schedule: {err}")
 
     def _schedulable_events(self, events: list[Event]) -> list[Event]:
-        """Return the events that open windows; club events can be left out."""
-        if self.include_club_events:
-            return events
-        return [e for e in events if e.event_type != EVENT_TYPE_CLUB_EVENT]
+        """Return the events that open windows and fire HA events.
+
+        Events outside the club venue are left out unless scheduling them is
+        switched on, and club events can be left out. The panel still shows both.
+        """
+        return [
+            e
+            for e in events
+            if (self.schedule_external_events or e.at_club_venue is not False)
+            and (self.include_club_events or e.event_type != EVENT_TYPE_CLUB_EVENT)
+        ]
 
     def _schedule_now(self) -> datetime:
         """Return the current time as a naive datetime in the schedule timezone."""

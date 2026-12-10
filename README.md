@@ -30,7 +30,8 @@ See the [UI installation guide](lisa-ha-docs/quick-start/installation-ui.md) and
 ```yaml
 lisa_scheduler:
   api_url: "https://schedule.example.com"
-  include_external_events: false
+  include_external_events: false  # true: show events outside the club venue in the panel
+  schedule_external_events: false  # true: also let them open windows and fire events
   include_club_events: true  # false: club events never open windows or fire events
   pre_event_triggers: [120, 30]
   scan_interval: 600

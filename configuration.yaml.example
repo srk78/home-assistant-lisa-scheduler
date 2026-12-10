@@ -7,6 +7,7 @@ lisa_scheduler:
   # Optional: include away and other external-venue events.
   # Default: false (only events classified at the club venue).
   include_external_events: false
+  schedule_external_events: false
 
   # Optional: minutes before event start when HA events should fire.
   # The largest value also determines when the pre-event window opens.

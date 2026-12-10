@@ -32,12 +32,14 @@ from .const import (
     CONF_PRE_FIRST_EVENT_TRIGGERS,
     CONF_PRE_LAST_EVENT_END_TRIGGERS,
     CONF_SCAN_INTERVAL,
+    CONF_SCHEDULE_EXTERNAL_EVENTS,
     DEFAULT_DRY_RUN,
     DEFAULT_ENABLED,
     DEFAULT_INCLUDE_CLUB_EVENTS,
     DEFAULT_INCLUDE_EXTERNAL_EVENTS,
     DEFAULT_PRE_EVENT_TRIGGERS,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_SCHEDULE_EXTERNAL_EVENTS,
     DOMAIN,
     LEGACY_CONF_SCHEDULE_URL,
 )
@@ -120,6 +122,12 @@ def _user_schema(defaults: dict[str, Any] | None = None) -> vol.Schema:
                 CONF_INCLUDE_EXTERNAL_EVENTS,
                 default=defaults.get(
                     CONF_INCLUDE_EXTERNAL_EVENTS, DEFAULT_INCLUDE_EXTERNAL_EVENTS
+                ),
+            ): bool,
+            vol.Optional(
+                CONF_SCHEDULE_EXTERNAL_EVENTS,
+                default=defaults.get(
+                    CONF_SCHEDULE_EXTERNAL_EVENTS, DEFAULT_SCHEDULE_EXTERNAL_EVENTS
                 ),
             ): bool,
             vol.Optional(
@@ -313,6 +321,13 @@ class LISASchedulerOptionsFlow(config_entries.OptionsFlow):
                     default=current(
                         CONF_INCLUDE_EXTERNAL_EVENTS,
                         DEFAULT_INCLUDE_EXTERNAL_EVENTS,
+                    ),
+                ): bool,
+                vol.Optional(
+                    CONF_SCHEDULE_EXTERNAL_EVENTS,
+                    default=current(
+                        CONF_SCHEDULE_EXTERNAL_EVENTS,
+                        DEFAULT_SCHEDULE_EXTERNAL_EVENTS,
                     ),
                 ): bool,
                 vol.Optional(

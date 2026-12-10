@@ -27,12 +27,14 @@ from .const import (
     CONF_PRE_LAST_EVENT_END_TRIGGERS,
     CONF_POST_LAST_EVENT_TRIGGERS,
     CONF_SCAN_INTERVAL,
+    CONF_SCHEDULE_EXTERNAL_EVENTS,
     DEFAULT_DRY_RUN,
     DEFAULT_ENABLED,
     DEFAULT_INCLUDE_CLUB_EVENTS,
     DEFAULT_INCLUDE_EXTERNAL_EVENTS,
     DEFAULT_PRE_EVENT_TRIGGERS,
     DEFAULT_SCAN_INTERVAL,
+    DEFAULT_SCHEDULE_EXTERNAL_EVENTS,
     DEFAULT_TIMEZONE,
     DOMAIN,
     LEGACY_CONF_SCHEDULE_URL,
@@ -61,6 +63,10 @@ CONFIG_SCHEMA = vol.Schema(
                 vol.Optional(
                     CONF_INCLUDE_EXTERNAL_EVENTS,
                     default=DEFAULT_INCLUDE_EXTERNAL_EVENTS,
+                ): cv.boolean,
+                vol.Optional(
+                    CONF_SCHEDULE_EXTERNAL_EVENTS,
+                    default=DEFAULT_SCHEDULE_EXTERNAL_EVENTS,
                 ): cv.boolean,
                 vol.Optional(
                     CONF_INCLUDE_CLUB_EVENTS, default=DEFAULT_INCLUDE_CLUB_EVENTS
@@ -177,6 +183,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             entry.data.get(CONF_INCLUDE_CLUB_EVENTS, DEFAULT_INCLUDE_CLUB_EVENTS),
         ),
         session=async_get_clientsession(hass),
+        schedule_external_events=entry.options.get(
+            CONF_SCHEDULE_EXTERNAL_EVENTS,
+            entry.data.get(
+                CONF_SCHEDULE_EXTERNAL_EVENTS, DEFAULT_SCHEDULE_EXTERNAL_EVENTS
+            ),
+        ),
     )
 
     await coordinator.async_config_entry_first_refresh()

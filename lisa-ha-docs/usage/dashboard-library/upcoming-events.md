@@ -15,7 +15,7 @@ After installing or updating the integration and restarting Home Assistant, an *
 - A `~` before the end time means the API estimated the end time.
 - The panel is visible to all users, not only admins.
 - The list comes from the websocket command `lisa_scheduler/upcoming_events` (optional `event_types` list of `match` / `training` / `event`), which you can also call from your own frontend code.
-- The panel shows whatever the API returns. Events outside the club venue only appear when `include_external_events` is enabled.
+- The panel shows whatever the API returns. Events outside the club venue only appear when `include_external_events` or `schedule_external_events` is enabled. Only the latter makes them trigger automations.
 
 ## Dashboard Card Version
 

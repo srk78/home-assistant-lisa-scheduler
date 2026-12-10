@@ -23,7 +23,7 @@ lisa_scheduler:
 
 `api_url` may be the API base URL or the full `/v1/events` URL. During import, Home Assistant connects to the API, validates its unified event contract, and stores the returned schedule timezone.
 
-`include_external_events: false` sends `atClubVenue=true` and is the recommended operator default. Set it to `true` to include away and other events whose venue is not classified as a club venue.
+`include_external_events: false` sends `atClubVenue=true` and is the recommended operator default. Set it to `true` to show away, sports hall and other events whose venue is not classified as a club venue in the sidebar panel. They only open windows and fire events when `schedule_external_events: true` is set as well (default `false`).
 
 The default polling interval is 600 seconds. This reads the API's persisted snapshot; the API's independent synchronization timer normally updates upstream data every 30 minutes.
 

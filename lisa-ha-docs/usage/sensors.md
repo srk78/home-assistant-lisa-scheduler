@@ -132,7 +132,7 @@ LISA Scheduler provides sensors and binary sensors to monitor schedule state. Th
 - `schedule_stale`: Whether the cached schedule should be considered stale
 - `timezone`: Timezone used for schedule-local timestamps
 - `api_url`: Normalized `/v1/events` endpoint
-- `include_external_events`: Whether events outside club venues are included
+- `include_external_events`: Whether events outside club venues are shown in the panel
 - `api_generated_at`: When the API generated its response
 - `upstream_last_attempt`: Latest upstream synchronization attempt
 - `upstream_error_category`: Sanitized upstream error, if any

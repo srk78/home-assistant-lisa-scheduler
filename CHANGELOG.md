@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-10
+
+### Changed
+
+- **Breaking:** `include_external_events` now only shows events outside the club venue (sports hall, away) in the sidebar panel. They no longer open windows, fire HA events or count in the sensors. Switch on the new `schedule_external_events` option to get that back.
+
+### Added
+
+- `schedule_external_events` option (default off): use events outside the club venue for automations and sensors. They are then shown in the panel too.
+
 ## [0.12.0] - 2026-12-10
 
 ### Added

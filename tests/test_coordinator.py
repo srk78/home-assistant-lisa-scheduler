@@ -555,3 +555,21 @@ async def test_club_events_can_be_excluded_from_scheduling(mock_hass):
 
     coordinator.update_settings(pre_event_triggers=[60])
     assert [w.events for w in coordinator.event_windows] == [[training]]
+
+
+@pytest.mark.parametrize("schedule_external", [False, True])
+def test_external_events_are_only_scheduled_when_enabled(mock_hass, schedule_external):
+    coordinator = _make_coordinator(
+        mock_hass,
+        include_external_events=True,
+        schedule_external_events=schedule_external,
+    )
+    start = datetime(2026, 12, 12, 10, 0)
+    events = [
+        Event("match", start, start + timedelta(hours=1), at_club_venue=at_club)
+        for at_club in (True, False)
+    ]
+
+    scheduled = coordinator._schedulable_events(events)
+
+    assert scheduled == (events if schedule_external else events[:1])
