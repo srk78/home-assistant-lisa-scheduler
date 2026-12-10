@@ -2,12 +2,13 @@
 
 const REFRESH_MS = 60000;
 const FILTERS = [
-  { id: "all", label: "All" },
-  { id: "match", label: "Matches" },
-  { id: "training", label: "Trainings" },
-  { id: "event", label: "Events" },
+  { id: "all", label: "Alles" },
+  { id: "match", label: "Wedstrijden" },
+  { id: "training", label: "Trainingen" },
+  { id: "event", label: "Evenementen" },
 ];
-const TYPE_LABELS = { match: "Match", training: "Training", event: "Event" };
+const TYPE_LABELS = { match: "Wedstrijd", training: "Training", event: "Evenement" };
+const LOCALE = "nl-NL";
 
 const escapeHtml = (value) =>
   String(value ?? "").replace(
@@ -58,7 +59,7 @@ class LisaSchedulerPanel extends HTMLElement {
       this._events = result.events;
       this._error = null;
     } catch (err) {
-      this._error = err.message || "Could not load the schedule";
+      this._error = "Het rooster kon niet worden geladen";
     }
     this._loaded = true;
     this._render();
@@ -69,8 +70,7 @@ class LisaSchedulerPanel extends HTMLElement {
   }
 
   _formatDay(iso) {
-    const locale = this._hass?.locale?.language || undefined;
-    return new Date(iso).toLocaleDateString(locale, {
+    return new Date(iso).toLocaleDateString(LOCALE, {
       weekday: "long",
       day: "numeric",
       month: "long",
@@ -78,8 +78,7 @@ class LisaSchedulerPanel extends HTMLElement {
   }
 
   _formatTime(iso) {
-    const locale = this._hass?.locale?.language || undefined;
-    return new Date(iso).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+    return new Date(iso).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
   }
 
   // Club logos for matches (home first), the event image for club events.
@@ -97,11 +96,11 @@ class LisaSchedulerPanel extends HTMLElement {
       return `<div class="message error">${escapeHtml(this._error)}</div>`;
     }
     if (!this._loaded) {
-      return `<div class="message">Loading…</div>`;
+      return `<div class="message">Laden…</div>`;
     }
     const events = this._visibleEvents();
     if (!events.length) {
-      return `<div class="message">No upcoming events.</div>`;
+      return `<div class="message">Geen aankomende activiteiten.</div>`;
     }
 
     const days = new Map();
@@ -115,7 +114,7 @@ class LisaSchedulerPanel extends HTMLElement {
     for (const [, dayEvents] of days) {
       html += `<h2>${escapeHtml(this._formatDay(dayEvents[0].start_time))}</h2>`;
       for (const event of dayEvents) {
-        const type = TYPE_LABELS[event.event_type] || "Event";
+        const type = TYPE_LABELS[event.event_type] || "Evenement";
         const end = event.end_time_estimated ? "~" : "";
         html += `
           <div class="event ${escapeHtml(event.event_type)}">
@@ -161,7 +160,7 @@ class LisaSchedulerPanel extends HTMLElement {
         header button.menu {
           display: ${this._narrow ? "inline-block" : "none"};
         }
-        .tabs { display: flex; gap: 8px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
         button {
           font: inherit;
           cursor: pointer;
@@ -216,7 +215,7 @@ class LisaSchedulerPanel extends HTMLElement {
       </style>
       <header>
         <button class="menu" aria-label="Menu">☰</button>
-        <h1>Upcoming games, training &amp; events</h1>
+        <h1>Accommodatie bezetting</h1>
         <div class="tabs">${tabs}</div>
       </header>
       <main>${this._renderBody()}</main>`;

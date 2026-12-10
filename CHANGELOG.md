@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-10
+
+### Changed
+
+- The user interface is now in Dutch, whatever the Home Assistant language: the sidebar panel, entity names, setup and options screens, services and device triggers. The sidebar entry **LISA Schedule** is now **Accommodatie bezetting**. Entity IDs are unchanged.
+- **Breaking:** the **Current Event** and **Next Event** sensors report `Geen` instead of `None` (and `Onbekende activiteit` instead of `Unknown event`). Update automations and templates that compare against the old values.
+
 ## [0.10.1] - 2026-11-05
 
 ### Fixed

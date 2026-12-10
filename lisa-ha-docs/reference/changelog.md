@@ -7,6 +7,13 @@ tags: [reference, changelog]
 
 All notable changes to the LISA Scheduler integration.
 
+## [0.11.0] - 2026-12-10
+
+### Changed
+
+- The user interface is now in Dutch, whatever the Home Assistant language: the sidebar panel, entity names, setup and options screens, services and device triggers. The sidebar entry **LISA Schedule** is now **Accommodatie bezetting**. Entity IDs are unchanged.
+- **Breaking:** the **Current Event** and **Next Event** sensors report `Geen` instead of `None` (and `Onbekende activiteit` instead of `Unknown event`). Update automations and templates that compare against the old values.
+
 ## [0.10.1] - 2026-11-05
 
 ### Fixed

@@ -54,11 +54,11 @@ LISA Scheduler provides sensors and binary sensors to monitor schedule state. Th
 
 ### sensor.lisa_current_event
 
-**Description**: The event that is in progress right now. The pre-event lead time does not count; the state is `None` until the event starts and again once it has ended.
+**Description**: The event that is in progress right now. The pre-event lead time does not count; the state is `Geen` until the event starts and again once it has ended.
 
-**State**: String (event title, or `None`)
+**State**: String (event title, or `Geen`)
 
-**Attributes** (empty when the state is `None`):
+**Attributes** (empty when the state is `Geen`):
 - `title`, `type` (`match`, `training` or `event`), `start_time`, `end_time`, `location`
 - `home_logo_url` and `away_logo_url`: the club logos of a match (otherwise empty)
 - `image_url`: the image of a club event (otherwise empty)
@@ -73,7 +73,7 @@ LISA Scheduler provides sensors and binary sensors to monitor schedule state. Th
 
 **Description**: The next event that has not started yet, regardless of whether its pre-event window is already open. Events left out of scheduling (see `include_club_events`) are not reported.
 
-**State**: String (event title, or `None`)
+**State**: String (event title, or `Geen`)
 
 **Attributes**: same as `sensor.lisa_current_event`
 

@@ -22,6 +22,11 @@ from .coordinator import LISASchedulerCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
+_OBJECT_IDS = {
+    "total_windows": "total_event_windows",
+    "last_update": "last_schedule_update",
+}
+
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -58,6 +63,8 @@ class LISASchedulerSensorBase(
         self._config_entry = config_entry
         self._attr_unique_id = f"{config_entry.entry_id}_{sensor_type}"
         self._attr_name = name
+        # Keep entity IDs English, independent of the Dutch display name.
+        self.entity_id = f"sensor.lisa_scheduler_{_OBJECT_IDS.get(sensor_type, sensor_type)}"
         self._attr_has_entity_name = True
         self._attr_entity_picture = coordinator.logo_url or None
 
@@ -67,7 +74,7 @@ class LISASchedulerSensorBase(
             identifiers={(DOMAIN, self._config_entry.entry_id)},
             name="LISA Scheduler",
             manufacturer="LISA",
-            model="Event Scheduler",
+            model="Activiteitenplanner",
         )
         if self.coordinator.logo_url:
             info["configuration_url"] = self.coordinator.logo_url
@@ -85,7 +92,7 @@ class LISANextWindowStartSensor(LISASchedulerSensorBase):
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
         super().__init__(
-            coordinator, config_entry, "next_window_start", "Next Window Start"
+            coordinator, config_entry, "next_window_start", "Start volgend venster"
         )
         self._attr_device_class = SensorDeviceClass.TIMESTAMP
         self._attr_icon = "mdi:clock-start"
@@ -125,7 +132,7 @@ class LISANextWindowEndSensor(LISASchedulerSensorBase):
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
         super().__init__(
-            coordinator, config_entry, "next_window_end", "Next Window End"
+            coordinator, config_entry, "next_window_end", "Einde volgend venster"
         )
         self._attr_device_class = SensorDeviceClass.TIMESTAMP
         self._attr_icon = "mdi:clock-end"
@@ -152,7 +159,7 @@ class LISANextEventStartSensor(LISASchedulerSensorBase):
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
         super().__init__(
-            coordinator, config_entry, "next_event_start", "Next Event Start"
+            coordinator, config_entry, "next_event_start", "Start volgende activiteit"
         )
         self._attr_device_class = SensorDeviceClass.TIMESTAMP
         self._attr_icon = "mdi:calendar-arrow-right"
@@ -189,7 +196,7 @@ class LISACurrentEventSensor(LISASchedulerSensorBase):
     def __init__(
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, config_entry, "current_event", "Current Event")
+        super().__init__(coordinator, config_entry, "current_event", "Huidige activiteit")
         self._attr_icon = "mdi:calendar"
 
     def _event(self) -> dict | None:
@@ -200,7 +207,7 @@ class LISACurrentEventSensor(LISASchedulerSensorBase):
     @property
     def native_value(self) -> str:
         event = self._event()
-        return (event.get("title") or "Unknown event") if event else "None"
+        return (event.get("title") or "Onbekende activiteit") if event else "Geen"
 
     @property
     def extra_state_attributes(self) -> dict:
@@ -213,7 +220,7 @@ class LISANextEventSensor(LISASchedulerSensorBase):
     def __init__(
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, config_entry, "next_event", "Next Event")
+        super().__init__(coordinator, config_entry, "next_event", "Volgende activiteit")
         self._attr_icon = "mdi:calendar-arrow-right"
 
     def _event(self) -> dict | None:
@@ -224,7 +231,7 @@ class LISANextEventSensor(LISASchedulerSensorBase):
     @property
     def native_value(self) -> str:
         event = self._event()
-        return (event.get("title") or "Unknown event") if event else "None"
+        return (event.get("title") or "Onbekende activiteit") if event else "Geen"
 
     @property
     def extra_state_attributes(self) -> dict:
@@ -237,7 +244,7 @@ class LISAEventsTodaySensor(LISASchedulerSensorBase):
     def __init__(
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
-        super().__init__(coordinator, config_entry, "events_today", "Events Today")
+        super().__init__(coordinator, config_entry, "events_today", "Activiteiten vandaag")
         self._attr_icon = "mdi:calendar-today"
         self._attr_state_class = SensorStateClass.MEASUREMENT
 
@@ -277,7 +284,7 @@ class LISAWindowMinutesTodaySensor(LISASchedulerSensorBase):
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
         super().__init__(
-            coordinator, config_entry, "window_minutes_today", "Window Minutes Today"
+            coordinator, config_entry, "window_minutes_today", "Vensterminuten vandaag"
         )
         self._attr_icon = "mdi:timer"
         self._attr_state_class = SensorStateClass.MEASUREMENT
@@ -299,7 +306,7 @@ class LISATotalWindowsSensor(LISASchedulerSensorBase):
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
         super().__init__(
-            coordinator, config_entry, "total_windows", "Total Event Windows"
+            coordinator, config_entry, "total_windows", "Totaal aantal vensters"
         )
         self._attr_icon = "mdi:calendar-multiselect"
         self._attr_state_class = SensorStateClass.MEASUREMENT
@@ -324,7 +331,7 @@ class LISALastUpdateSensor(LISASchedulerSensorBase):
         self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry
     ) -> None:
         super().__init__(
-            coordinator, config_entry, "last_update", "Last Schedule Update"
+            coordinator, config_entry, "last_update", "Laatste roosterupdate"
         )
         self._attr_device_class = SensorDeviceClass.TIMESTAMP
         self._attr_icon = "mdi:update"

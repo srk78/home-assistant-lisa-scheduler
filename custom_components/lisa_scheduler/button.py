@@ -36,7 +36,9 @@ class LISARefreshButton(CoordinatorEntity[LISASchedulerCoordinator], ButtonEntit
         super().__init__(coordinator)
         self._config_entry = config_entry
         self._attr_unique_id = f"{config_entry.entry_id}_refresh_schedule"
-        self._attr_name = "Refresh Schedule"
+        self._attr_name = "Rooster vernieuwen"
+        # Keep the entity ID English, independent of the Dutch display name.
+        self.entity_id = "button.lisa_scheduler_refresh_schedule"
         self._attr_has_entity_name = True
         self._attr_icon = "mdi:refresh"
         self._attr_entity_picture = coordinator.logo_url or None
@@ -47,7 +49,7 @@ class LISARefreshButton(CoordinatorEntity[LISASchedulerCoordinator], ButtonEntit
             identifiers={(DOMAIN, self._config_entry.entry_id)},
             name="LISA Scheduler",
             manufacturer="LISA",
-            model="Event Scheduler",
+            model="Activiteitenplanner",
         )
         if self.coordinator.logo_url:
             info["configuration_url"] = self.coordinator.logo_url

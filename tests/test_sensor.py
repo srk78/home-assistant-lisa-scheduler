@@ -131,9 +131,9 @@ def test_current_and_next_event_sensors_report_none(mock_hass):
     current = LISACurrentEventSensor(coordinator, _config_entry())
     upcoming_sensor = LISANextEventSensor(coordinator, _config_entry())
 
-    assert current.native_value == "None"
+    assert current.native_value == "Geen"
     assert current.extra_state_attributes == {}
-    assert upcoming_sensor.native_value == "None"
+    assert upcoming_sensor.native_value == "Geen"
 
     coordinator.data = None
-    assert current.native_value == "None"
+    assert current.native_value == "Geen"

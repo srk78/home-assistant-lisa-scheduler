@@ -1,0 +1,112 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "LISA Scheduler",
+        "description": "Stel de activiteitenplanner in. Deze verstuurt Home Assistant-events wanneer het rooster van je vereniging begint en eindigt, zodat je automatiseringen acties kunnen uitvoeren, zoals verlichting, meldingen, schermen, verwarming of scripts.",
+        "data": {
+          "api_url": "URL van de rooster-API",
+          "include_external_events": "Activiteiten op externe locaties meenemen",
+          "include_club_events": "Verenigingsactiviteiten inplannen (clinics, diners, toernooien)",
+          "logo_url": "URL van het clublogo (optioneel)",
+          "pre_event_triggers": "Triggermomenten vóór een activiteit in minuten (gescheiden door komma's, bijv. 120, 30)",
+          "pre_first_event_triggers": "Minuten vóór de eerste activiteit van de dag (gescheiden door komma's, optioneel)",
+          "pre_last_event_end_triggers": "Minuten vóór het einde van de laatste activiteit (gescheiden door komma's, optioneel)",
+          "post_last_event_triggers": "Minuten na het einde van de laatste activiteit (gescheiden door komma's, optioneel)",
+          "scan_interval": "Verversingsinterval van het rooster (seconden)",
+          "dry_run": "Testmodus (alleen loggen, geen events versturen)"
+        }
+      },
+      "reconfigure": {
+        "title": "Rooster-API opnieuw instellen",
+        "description": "Wijzig het adres van lisa-schedule-api dat deze planner gebruikt.",
+        "data": {
+          "api_url": "URL van de rooster-API"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbinden met de rooster-API is mislukt",
+      "forbidden": "De rooster-API weigert de toegang. Controleer de instelling ALLOWED_CIDRS",
+      "invalid_api_response": "De rooster-API gaf een ongeldig of onvolledig antwoord",
+      "invalid_timezone": "De rooster-API gaf een ongeldige of onverwachte tijdzone",
+      "invalid_url": "Ongeldige URL van de rooster-API",
+      "invalid_triggers": "Ongeldige triggermomenten: gebruik minuten gescheiden door komma's, bijv. 120, 30",
+      "unknown": "Er is een onverwachte fout opgetreden"
+    },
+    "abort": {
+      "already_configured": "Deze rooster-API is al ingesteld",
+      "unique_id_mismatch": "Deze rooster-API is al door een andere configuratie ingesteld",
+      "cannot_connect": "Verbinden met de rooster-API is mislukt",
+      "forbidden": "De rooster-API weigert de toegang",
+      "invalid_api_response": "De rooster-API gaf een ongeldig antwoord",
+      "invalid_timezone": "De rooster-API gaf een ongeldige tijdzone",
+      "reconfigure_successful": "De rooster-API is opnieuw ingesteld"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opties van LISA Scheduler",
+        "data": {
+          "include_external_events": "Activiteiten op externe locaties meenemen",
+          "include_club_events": "Verenigingsactiviteiten inplannen (clinics, diners, toernooien)",
+          "logo_url": "URL van het clublogo (optioneel)",
+          "pre_event_triggers": "Triggermomenten vóór een activiteit in minuten (gescheiden door komma's, bijv. 120, 30)",
+          "pre_first_event_triggers": "Minuten vóór de eerste activiteit van de dag (gescheiden door komma's, optioneel)",
+          "pre_last_event_end_triggers": "Minuten vóór het einde van de laatste activiteit (gescheiden door komma's, optioneel)",
+          "post_last_event_triggers": "Minuten na het einde van de laatste activiteit (gescheiden door komma's, optioneel)",
+          "scan_interval": "Verversingsinterval van het rooster (seconden)",
+          "enabled": "Planner inschakelen",
+          "dry_run": "Testmodus (alleen loggen, geen events versturen)"
+        }
+      }
+    }
+  },
+  "services": {
+    "refresh_schedule": {
+      "name": "Rooster vernieuwen",
+      "description": "Lees het nieuwste rooster opnieuw uit de ingestelde rooster-API."
+    },
+    "enable": {
+      "name": "Planner inschakelen",
+      "description": "Schakel de planner in, zodat deze events verstuurt."
+    },
+    "disable": {
+      "name": "Planner uitschakelen",
+      "description": "Schakel de planner uit. Zolang deze uit staat worden er geen events verstuurd."
+    },
+    "set_override": {
+      "name": "Handmatige overbrugging instellen",
+      "description": "Activeer het venster handmatig voor een bepaalde periode, met de gebruikelijke venster- en activiteit-events.",
+      "fields": {
+        "start_time": {
+          "name": "Starttijd",
+          "description": "Begin van de overbrugging (ISO-formaat)."
+        },
+        "end_time": {
+          "name": "Eindtijd",
+          "description": "Einde van de overbrugging (ISO-formaat)."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Handmatige overbrugging wissen",
+      "description": "Wis de handmatige overbrugging en hervat de normale planning."
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "pre_event_window_opened": "Venster geopend",
+      "pre_event_window_closed": "Venster gesloten",
+      "event_started": "Activiteit begonnen",
+      "event_ended": "Activiteit afgelopen",
+      "pre_event_trigger": "Triggermoment vóór een activiteit",
+      "first_event_started": "Eerste activiteit van de dag begonnen",
+      "last_event_ended": "Laatste activiteit van de dag afgelopen",
+      "pre_first_event_trigger": "Vóór de eerste activiteit van de dag",
+      "pre_last_event_end_trigger": "Vóór het einde van de laatste activiteit van de dag",
+      "post_last_event_trigger": "Na afloop van de laatste activiteit van de dag"
+    }
+  }
+}

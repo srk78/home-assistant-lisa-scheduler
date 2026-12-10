@@ -1,34 +1,34 @@
 refresh_schedule:
-  name: Refresh Schedule
-  description: Reread the latest event snapshot from the configured schedule API.
+  name: Rooster vernieuwen
+  description: Lees het nieuwste rooster opnieuw uit de ingestelde rooster-API.
 
 enable:
-  name: Enable Scheduler
-  description: Enable the scheduler so it fires Home Assistant events.
+  name: Planner inschakelen
+  description: Schakel de planner in, zodat deze events verstuurt.
 
 disable:
-  name: Disable Scheduler
-  description: Disable the scheduler. No events will be fired while disabled.
+  name: Planner uitschakelen
+  description: Schakel de planner uit. Zolang deze uit staat worden er geen events verstuurd.
 
 set_override:
-  name: Set Manual Override
-  description: Manually activate the scheduler window for a specific time period.
+  name: Handmatige overbrugging instellen
+  description: Activeer het venster handmatig voor een bepaalde periode, met de gebruikelijke venster- en activiteit-events.
   fields:
     start_time:
-      name: Start Time
-      description: When to start the override window (ISO format datetime).
+      name: Starttijd
+      description: Begin van de overbrugging (ISO-formaat).
       required: true
       example: "2024-11-24T14:00:00"
       selector:
         datetime:
     end_time:
-      name: End Time
-      description: When to end the override window (ISO format datetime).
+      name: Eindtijd
+      description: Einde van de overbrugging (ISO-formaat).
       required: true
       example: "2024-11-24T18:00:00"
       selector:
         datetime:
 
 clear_override:
-  name: Clear Manual Override
-  description: Clear any manual override and resume normal scheduling.
+  name: Handmatige overbrugging wissen
+  description: Wis de handmatige overbrugging en hervat de normale planning.

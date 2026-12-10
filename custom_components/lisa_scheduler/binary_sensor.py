@@ -44,6 +44,11 @@ class LISABinarySensorBase(
         self._config_entry = config_entry
         self._attr_unique_id = f"{config_entry.entry_id}_{sensor_type}"
         self._attr_name = name
+        # Keep entity IDs English, independent of the Dutch display name.
+        object_id = (
+            "manual_override_active" if sensor_type == "manual_override" else sensor_type
+        )
+        self.entity_id = f"binary_sensor.lisa_scheduler_{object_id}"
         self._attr_has_entity_name = True
         self._attr_entity_picture = coordinator.logo_url or None
 
@@ -53,7 +58,7 @@ class LISABinarySensorBase(
             identifiers={(DOMAIN, self._config_entry.entry_id)},
             name="LISA Scheduler",
             manufacturer="LISA",
-            model="Event Scheduler",
+            model="Activiteitenplanner",
         )
         if self.coordinator.logo_url:
             info["configuration_url"] = self.coordinator.logo_url
@@ -64,7 +69,7 @@ class LISAWindowActiveSensor(LISABinarySensorBase):
     """True while the pre-event window is active (lead time + event duration)."""
 
     def __init__(self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry) -> None:
-        super().__init__(coordinator, config_entry, "window_active", "Window Active")
+        super().__init__(coordinator, config_entry, "window_active", "Venster actief")
         self._attr_icon = "mdi:calendar-clock"
 
     @property
@@ -95,7 +100,7 @@ class LISAEventActiveSensor(LISABinarySensorBase):
     """True only during the actual event time (not the pre-event lead time)."""
 
     def __init__(self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry) -> None:
-        super().__init__(coordinator, config_entry, "event_active", "Event Active")
+        super().__init__(coordinator, config_entry, "event_active", "Activiteit bezig")
         self._attr_icon = "mdi:calendar-check"
 
     @property
@@ -129,7 +134,7 @@ class LISAEventActiveSensor(LISABinarySensorBase):
 
 class LISASchedulerEnabledSensor(LISABinarySensorBase):
     def __init__(self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry) -> None:
-        super().__init__(coordinator, config_entry, "scheduler_enabled", "Scheduler Enabled")
+        super().__init__(coordinator, config_entry, "scheduler_enabled", "Planner ingeschakeld")
         self._attr_icon = "mdi:power"
 
     @property
@@ -141,7 +146,7 @@ class LISASchedulerEnabledSensor(LISABinarySensorBase):
 
 class LISAManualOverrideSensor(LISABinarySensorBase):
     def __init__(self, coordinator: LISASchedulerCoordinator, config_entry: ConfigEntry) -> None:
-        super().__init__(coordinator, config_entry, "manual_override", "Manual Override Active")
+        super().__init__(coordinator, config_entry, "manual_override", "Handmatige overbrugging actief")
         self._attr_icon = "mdi:hand-back-right"
 
     @property
