@@ -7,6 +7,12 @@ tags: [reference, changelog]
 
 All notable changes to the LISA Scheduler integration.
 
+## [0.12.0] - 2026-12-10
+
+### Added
+
+- A **Zaal** filter in the sidebar panel that shows the matches and trainings in a sports hall, recognised by their location (for example `Korver, Sporthal`). It needs a schedule API that reads the LISA field schedule, and **Include events at external venues** switched on.
+
 ## [0.11.0] - 2026-12-10
 
 ### Changed

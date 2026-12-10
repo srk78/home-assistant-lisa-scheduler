@@ -6,9 +6,16 @@ const FILTERS = [
   { id: "match", label: "Wedstrijden" },
   { id: "training", label: "Trainingen" },
   { id: "event", label: "Evenementen" },
+  { id: "hall", label: "Zaal" },
 ];
 const TYPE_LABELS = { match: "Wedstrijd", training: "Training", event: "Evenement" };
 const LOCALE = "nl-NL";
+// The API has no hall flag; the field schedule names the hall in the location,
+// for example "Korver, Sporthal, Veld 1".
+const HALL_LOCATION = /sporthal|sportzaal|\bzaal|hal\b|\bhall\b/i;
+
+const isHall = (event) =>
+  event.event_type !== "event" && HALL_LOCATION.test(event.location || "");
 
 const escapeHtml = (value) =>
   String(value ?? "").replace(
@@ -66,7 +73,9 @@ class LisaSchedulerPanel extends HTMLElement {
   }
 
   _visibleEvents() {
-    return this._events.filter((e) => this._filter === "all" || e.event_type === this._filter);
+    if (this._filter === "all") return this._events;
+    if (this._filter === "hall") return this._events.filter(isHall);
+    return this._events.filter((e) => e.event_type === this._filter);
   }
 
   _formatDay(iso) {
