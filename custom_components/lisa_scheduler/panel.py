@@ -21,7 +21,7 @@ from .const import (
 )
 
 PANEL_URL_PATH = "lisa-scheduler"
-PANEL_TITLE = "Accommodatie bezetting"
+PANEL_TITLE = "Bezetting"
 PANEL_ICON = "mdi:calendar-clock"
 PANEL_WEB_COMPONENT = "lisa-scheduler-panel"
 PANEL_STATIC_URL = f"/{DOMAIN}_static"

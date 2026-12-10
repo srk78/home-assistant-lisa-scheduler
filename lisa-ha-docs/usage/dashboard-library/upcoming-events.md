@@ -9,7 +9,7 @@ Shows every upcoming match, training session and club event. LISA Scheduler ship
 
 ## Sidebar Panel (built in)
 
-After installing or updating the integration and restarting Home Assistant, an **Accommodatie bezetting** entry appears in the sidebar. It lists upcoming events grouped by day, with filter tabs for **Alles**, **Wedstrijden**, **Trainingen**, **Evenementen** and **Zaal** (sports hall matches and trainings, shown when events at external venues are included), and refreshes itself every minute.
+After installing or updating the integration and restarting Home Assistant, a **Bezetting** entry appears in the sidebar. It lists upcoming events grouped by day, with filter tabs for **Alles**, **Wedstrijden**, **Trainingen**, **Evenementen** and **Zaal** (sports hall matches and trainings, shown when events at external venues are included), and refreshes itself every minute.
 
 - Events that have already ended are hidden; an event that is running now stays visible.
 - A `~` before the end time means the API estimated the end time.

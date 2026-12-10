@@ -7,6 +7,12 @@ tags: [reference, changelog]
 
 All notable changes to the LISA Scheduler integration.
 
+## [0.13.1] - 2026-12-10
+
+### Changed
+
+- The sidebar entry **Accommodatie bezetting** is now **Bezetting**.
+
 ## [0.13.0] - 2026-12-10
 
 ### Changed
